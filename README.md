@@ -66,6 +66,16 @@ curl -fsS https://standardissuedata.com/playground/v1/vehicles/vin/WBSCD9321WEE0
 
 The response includes a $42,500 dealer ask, a $30,000 auction bid, and a $30,500 confirmed sale in separate fields. See the [price history example](https://standardissuedata.com/vehicle-price-history-api#bmw-example) for the JSON fields.
 
+### Find a GT3 and read its VIN history
+
+With Node.js 22+ and a [free SID starter key](https://standardissuedata.com/account#start-free), run this example from the repository root. Set `SID_API_KEY` in your environment before running it.
+
+```sh
+node examples/gt3-search-to-history.mjs 27701 250
+```
+
+The script searches for manual 992.1 Porsche 911 GT3s within 250 miles of Durham, NC, ordered by USD asking price. It uses the first priced match with a VIN to retrieve its listing history, asks, bids, and confirmed sales. The `gearbox` field flags disagreements between the listing and VIN-pattern decode. Pass a different US ZIP and radius to search your own market. Both calls use SID credits when they return usable data. See the [dated GT3 search and response](https://standardissuedata.com/vehicle-listing-search-api#example) for an example of the payload.
+
 ## Contribute
 
 Run `npm ci`, `npm test`, and `npm run test:package`. CI runs these checks on Node.js 22, 24, and 26. The tests use offline fixtures; CI does not query upstream APIs or publish packages. The package check builds and installs a tarball offline, verifies the library and CLI, and compiles a TypeScript consumer.
