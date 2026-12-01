@@ -58,6 +58,14 @@ The full VIN is sent to vPIC. The safety and fuel-economy queries use decoded de
 
 Use the [Standard Issue Data API](https://standardissuedata.com/docs#price-history) to add listing history, dated asking-price changes, auction bids, and confirmed sales where available. SID provides the hosted lookup over REST and MCP.
 
+Try the saved 1998 BMW M3 example without an API key:
+
+```sh
+curl -fsS https://standardissuedata.com/playground/v1/vehicles/vin/WBSCD9321WEE08212
+```
+
+The response includes a $42,500 dealer ask, a $30,000 auction bid, and a $30,500 confirmed sale in separate fields. See the [price history example](https://standardissuedata.com/vehicle-price-history-api#bmw-example) for the JSON fields.
+
 ## Contribute
 
 Run `npm ci`, `npm test`, and `npm run test:package`. CI runs these checks on Node.js 22, 24, and 26. The tests use offline fixtures; CI does not query upstream APIs or publish packages. The package check builds and installs a tarball offline, verifies the library and CLI, and compiles a TypeScript consumer.
